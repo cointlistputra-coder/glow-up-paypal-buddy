@@ -11,6 +11,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ServicesSection, TelegramSection } from '@/components/site';
 import { Calculator } from '@/components/calculator';
+import { FfTutorial } from '@/components/ff-tutorial';
 import { TELEGRAM_URL } from '@/lib/paypal';
 import hero from '@/assets/payments-hero.jpg';
 import content from '@/data/source-content.json';
@@ -120,6 +121,9 @@ function Home() {
       {/* KALKULATOR TRANSAKSI */}
       <Calculator />
 
+      {/* PENJELASAN & TUTORIAL ANIMASI WAJIB TEMAN & KELUARGA */}
+      <FfTutorial />
+
       {/* ALUR TRANSAKSI TIGA LANGKAH */}
       <section className="section site-width">
         <div className="section-centered centered-title">
@@ -159,11 +163,17 @@ function Home() {
           </details>
         ))}
         <details>
+          <summary>Apakah melayani pembayaran dari luar negeri maupun dalam negeri?</summary>
+          <p>
+            Ya, kami menerima semua pembayaran dari dalam negeri maupun luar negeri. Khusus untuk pembayaran dari luar negeri (mata uang asing, transfer internasional, atau metode non-lokal lainnya), silakan konfirmasi langsung kepada admin via WhatsApp sebelum bertransaksi.
+          </p>
+        </details>
+        <details>
           <summary>Apakah melayani jasa WD limit permanen 180 hari?</summary>
           <p>
             Ya, kami memiliki layanan khusus pendampingan penarikan (WD) saldo akun PayPal yang terkena limitasi permanen 180 hari hingga tuntas cair ke rekening bank Anda.{' '}
             <Link to="/bengkel" className="text-primary" style={{ fontWeight: 700 }}>
-              Lihat panduan lengkap Jasa WD Limit & Restore di sini.
+              Lihat panduan lengkap Jasa WD Limit &amp; Restore di sini.
             </Link>
           </p>
         </details>
