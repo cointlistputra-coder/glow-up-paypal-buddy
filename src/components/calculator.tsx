@@ -1,8 +1,8 @@
 import { usePreferences } from '@/components/preferences';
 import { useState } from 'react';
-import { ArrowDownUp, ArrowRight, MessageCircle, ShieldCheck, Info, X, Check } from 'lucide-react';
+import { ArrowDownUp, ArrowRight, Globe, MessageCircle, ShieldCheck, Info, X, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { exchangeRate, exchangeTotal, rupiah, whatsappUrl, type ExchangeMode } from '@/lib/paypal';
+import { exchangeRate, exchangeTotal, isCustomRate, rupiah, whatsappUrl, type ExchangeMode } from '@/lib/paypal';
 import { insertTransaction, type DbTransaction } from '@/lib/supabase';
 
 export function Calculator() {
@@ -16,10 +16,10 @@ export function Calculator() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const usd = Number(amount) || 0;
+  const customRate = isCustomRate(usd, mode);
   const rate = exchangeRate(usd, mode);
   const total = exchangeTotal(usd, mode);
 
-  // SIMPAN OTOMATIS KE CLOUD DATABASE SUPABASE
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -33,19 +33,18 @@ export function Calculator() {
       whatsapp: target,
       service: mode === 'jual' ? 'Convert PayPal' : 'Beli Saldo PayPal',
       amount_usd: usd,
-      total_idr: rupiah(total),
+      total_idr: customRate ? 'Konfirmasi ke admin' : rupiah(total),
       target_account: `${method} ${target}`,
       status: 'Menunggu Saldo',
     };
 
-    // Kirim langsung ke server internet Supabase
     await insertTransaction(newTransaction);
 
     setIsSubmitting(false);
     setInvoice(true);
   };
 
-  const orderMessage = `Halo Admin TransferCepat, saya ingin konfirmasi pesanan.\nID Transaksi: ${orderId}\nLayanan: ${mode === 'jual' ? 'Convert PayPal' : 'Beli Saldo PayPal'}\nNominal: $${usd} USD\nRate: ${rupiah(rate)}\nTotal: ${rupiah(total)}\nTujuan: ${method} ${target}\nMohon diproses, terima kasih.`;
+  const orderMessage = `Halo Admin TransferCepat, saya ingin konfirmasi pesanan.\nID Transaksi: ${orderId}\nLayanan: ${mode === 'jual' ? 'Convert PayPal' : 'Beli Saldo PayPal'}\nNominal: $${usd} USD\nRate: ${customRate ? 'Konfirmasi ke admin' : rupiah(rate)}\nTotal: ${customRate ? 'Konfirmasi ke admin' : rupiah(total)}\nTujuan: ${method} ${target}\nCatatan: Pengiriman wajib via Teman dan Keluarga (Friends & Family).\nMohon diproses, terima kasih.`;
 
   return (
     <section className="calculator-band" id="kalkulator">
@@ -56,7 +55,40 @@ export function Calculator() {
           <p>{tr("Ketahui estimasi Rupiah yang Anda terima.")}<br/>{tr("Transparan sejak awal, tanpa tebak-tebakan.")}</p>
           <div className="calc-feature"><ShieldCheck size={19}/><span>{tr("Rate berjenjang sesuai nominal")}</span></div>
           <div className="calc-feature"><ArrowDownUp size={19}/><span>{tr("Bank lokal & e-wallet Indonesia")}</span></div>
-          <div className="rate-notice"><Info size={15}/><span>{tr("Rate dapat berubah. Konfirmasi rate terbaru kepada admin sebelum mengirim saldo.")}</span></div>
+          <div className="calc-feature"><Globe size={19}/><span>{tr("Terima pembayaran dalam & luar negeri")}</span></div>
+
+          <div className="rate-notice">
+            <Info size={15}/>
+            <span>{tr("Rate dapat berubah. Konfirmasi rate terbaru kepada admin sebelum mengirim saldo.")}</span>
+          </div>
+
+          <div
+            style={{
+              marginTop: '16px',
+              padding: '14px 16px',
+              borderRadius: '8px',
+              border: '1px solid var(--border)',
+              backgroundColor: 'var(--card)',
+              fontSize: '11px',
+              lineHeight: 1.75,
+            }}
+          >
+            <strong style={{ display: 'block', marginBottom: '4px', fontSize: '12px' }}>
+              {tr("Pembayaran dari Luar Negeri?")}
+            </strong>
+            <span style={{ color: 'var(--muted-foreground)', display: 'block', marginBottom: '8px' }}>
+              {tr("Kami menerima semua pembayaran dari dalam negeri maupun luar negeri. Khusus untuk pembayaran dari luar negeri (mata uang asing atau transfer internasional), silakan konfirmasi langsung ke admin sebelum bertransaksi.")}
+            </span>
+            <a
+              href={whatsappUrl('Halo Admin TransferCepat, saya ingin konfirmasi pembayaran dari luar negeri.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary"
+              style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+            >
+              <MessageCircle size={13} /> {tr("Konfirmasi ke Admin via WhatsApp")} <ArrowRight size={13} />
+            </a>
+          </div>
         </div>
 
         <form className="calculator" onSubmit={handleSubmit}>
@@ -73,10 +105,23 @@ export function Calculator() {
             ))}
           </div>
 
-          <div className="rates">
-            <span>{tr("Di bawah $100")} <strong>{rupiah(exchangeRate(99,mode))}</strong></span>
-            <span>{tr("$100 atau lebih")} <strong>{rupiah(exchangeRate(100,mode))}</strong></span>
-          </div>
+          {mode === 'jual' ? (
+            <div className="rates" style={{ rowGap: '12px' }}>
+              <span>{tr("Di bawah $100")} <strong>{rupiah(exchangeRate(99, 'jual'))}</strong></span>
+              <span>$100 – $500 <strong>{rupiah(exchangeRate(100, 'jual'))}</strong></span>
+              <span style={{ borderLeft: 'none', borderTop: '1px solid var(--border)', paddingTop: '10px' }}>
+                $501 – $999 <strong>{rupiah(exchangeRate(501, 'jual'))}</strong>
+              </span>
+              <span style={{ borderTop: '1px solid var(--border)', paddingTop: '10px' }}>
+                $1.001+ <strong>{tr("Konfirmasi admin")}</strong>
+              </span>
+            </div>
+          ) : (
+            <div className="rates">
+              <span>{tr("Di bawah $100")} <strong>{rupiah(exchangeRate(99, 'beli'))}</strong></span>
+              <span>{tr("$100 atau lebih")} <strong>{rupiah(exchangeRate(100, 'beli'))}</strong></span>
+            </div>
+          )}
 
           <label htmlFor="usd">{tr("Nominal saldo")}</label>
           <div className="amount-input">
@@ -99,14 +144,19 @@ export function Calculator() {
           </div>
 
           <div className="calc-result">
-            <span>{mode==='jual' ? tr("Estimasi yang Anda terima") : tr("Estimasi yang Anda bayar")}<small>1 USD = {rupiah(rate)}</small></span>
-            <output aria-live="polite">{rupiah(total)}</output>
+            <span>
+              {mode==='jual' ? tr("Estimasi yang Anda terima") : tr("Estimasi yang Anda bayar")}
+              <small>{customRate ? tr("Nominal $1.001+ konfirmasi ke admin") : `1 USD = ${rupiah(rate)}`}</small>
+            </span>
+            <output aria-live="polite" style={customRate ? { fontSize: '15px' } : undefined}>
+              {customRate ? tr("Konfirmasi Admin") : rupiah(total)}
+            </output>
           </div>
 
           <Button className="order-button" type="submit" disabled={isSubmitting}>
             <MessageCircle/>{isSubmitting ? 'Menyimpan ke Cloud...' : tr("Lanjutkan ke WhatsApp")} <ArrowRight/>
           </Button>
-          <p className="calc-footnote"><ShieldCheck size={12}/>{tr("Pesanan dikonfirmasi langsung oleh admin")}</p>
+          <p className="calc-footnote"><ShieldCheck size={12}/>{tr("Wajib kirim via Teman & Keluarga • Konfirmasi langsung oleh admin")}</p>
         </form>
       </div>
 
@@ -126,7 +176,7 @@ export function Calculator() {
               <div><dt>{tr("Layanan")}</dt><dd>{mode === 'jual' ? tr("Convert PayPal") : tr("Beli Saldo PayPal")}</dd></div>
               <div><dt>{tr("Nominal")}</dt><dd>${usd} USD</dd></div>
               <div><dt>{tr("Tujuan")}</dt><dd>{method} {target}</dd></div>
-              <div><dt>{tr("Estimasi total")}</dt><dd>{rupiah(total)}</dd></div>
+              <div><dt>{tr("Estimasi total")}</dt><dd>{customRate ? tr("Konfirmasi ke admin") : rupiah(total)}</dd></div>
             </dl>
             <Button asChild className="order-button">
               <a href={whatsappUrl(orderMessage)} target="_blank" rel="noopener noreferrer">
