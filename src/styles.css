@@ -1629,3 +1629,442 @@ html.dark .footer-bottom,
 html.dark .new-service-banner {
   border-color: #1f2937 !important;
 }
+/* ============================================================ */
+/* TUTORIAL ANIMASI WAJIB TEMAN & KELUARGA (F&F)                */
+/* ============================================================ */
+.ff-tutorial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 54px;
+  align-items: center;
+}
+
+.ff-lead {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--muted-foreground);
+  margin-top: 16px;
+}
+
+.ff-tab-group {
+  display: inline-flex;
+  gap: 6px;
+  background: var(--muted);
+  padding: 4px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.ff-tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.ff-tab-btn.is-active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ff-tab-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.ff-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 20px;
+}
+
+.ff-reason-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ff-mockup-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.ff-mockup-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.ff-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.ff-dot-red { background: #ef4444; }
+.ff-dot-yellow { background: #f59e0b; }
+.ff-dot-green { background: #10b981; }
+
+.ff-topbar-title {
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.ff-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.ff-step-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 12px 16px 0;
+}
+
+.ff-step-pill {
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ff-step-pill.is-active {
+  background: var(--accent);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.ff-stage {
+  padding: 18px 16px;
+  min-height: 235px;
+  display: flex;
+  align-items: center;
+}
+
+.ff-scene {
+  width: 100%;
+}
+
+.ff-pp-header {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.ff-pp-balance {
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  margin-bottom: 12px;
+}
+
+.ff-pp-balance small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+
+.ff-pp-balance strong {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.ff-pp-actions {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ff-btn-highlight {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 11px;
+  border-radius: 9999px;
+  animation: ffPulseSoft 1.8s infinite;
+}
+
+.ff-btn-muted {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 11px;
+  border-radius: 9999px;
+}
+
+.ff-fake-field {
+  margin-bottom: 10px;
+}
+
+.ff-fake-field small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted-foreground);
+  margin-bottom: 4px;
+}
+
+.ff-typing-box,
+.ff-amount-box {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ff-amount-box {
+  color: var(--primary);
+  border-color: var(--primary);
+  font-size: 16px;
+}
+
+.ff-mini-hint {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.ff-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.ff-choice small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted-foreground);
+  margin-top: 2px;
+}
+
+.ff-choice-good {
+  border-color: #059669;
+  background: rgba(5, 150, 105, 0.08);
+}
+
+.ff-choice-bad {
+  opacity: 0.65;
+  border-style: dashed;
+  border-color: #ef4444;
+}
+
+.ff-choice-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ff-choice-icon.good {
+  background: rgba(5, 150, 105, 0.16);
+  color: #059669;
+}
+
+.ff-choice-icon.bad {
+  background: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+}
+
+.ff-choice-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.ff-badge-good {
+  font-size: 8px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #059669;
+  color: #ffffff;
+}
+
+.ff-badge-bad {
+  font-size: 8px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.ff-cursor {
+  position: absolute;
+  right: 14px;
+  bottom: -10px;
+  color: var(--foreground);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  animation: ffCursorTap 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ff-cursor-choice {
+  right: 42px;
+  bottom: -8px;
+}
+
+.ff-success-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(5, 150, 105, 0.15);
+  color: #059669;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+
+.ff-stage-caption {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.ff-caption-num {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--accent);
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ff-stage-caption p {
+  color: var(--muted-foreground);
+  margin-top: 2px;
+  line-height: 1.6;
+}
+
+.ff-fade-up {
+  animation: ffFadeUp 0.35s ease-out;
+}
+
+.ff-pulse-ring {
+  animation: ffPulseRing 1.8s infinite;
+}
+
+.ff-pulse-soft {
+  animation: ffPulseSoft 1.8s infinite;
+}
+
+.ff-pop {
+  animation: ffPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ffFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ffCursorTap {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-4px, -5px) scale(0.88);
+  }
+}
+
+@keyframes ffPulseRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(5, 150, 105, 0);
+  }
+}
+
+@keyframes ffPulseSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes ffPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .ff-tutorial-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
